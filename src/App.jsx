@@ -1,32 +1,36 @@
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Home from './pages/Home';
 import Header from './components/Header';
-import './App.css';
 import Footer from './components/Footer';
-import AboutPage from './pages/About';
-import Services from './pages/Services';
-import Careers from './pages/Carrier';
-import Contact from './pages/Contact';
 import CustomCursor from './components/CustomCursor';
 import ScrollToTop from './components/ScrollToTop';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsOfService from './pages/TermsOfService';
+
+// Lazy load pages (dynamic import)
+const Home = lazy(() => import('./pages/Home'));
+const AboutPage = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
+const Careers = lazy(() => import('./pages/Carrier'));
+const Contact = lazy(() => import('./pages/Contact'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 
 function App() {
   return (
-    <BrowserRouter basename="/techgenia"> {/* ✅ this is essential */}
+    <BrowserRouter>
       <CustomCursor />
       <Header />
       <ScrollToTop />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/career" element={<Careers />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms-of-service" element={<TermsOfService />} />
-      </Routes>
+      <Suspense fallback={<div className="text-center p-10">Loading...</div>}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/career" element={<Careers />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-of-service" element={<TermsOfService />} />
+        </Routes>
+      </Suspense>
       <Footer />
     </BrowserRouter>
   );
